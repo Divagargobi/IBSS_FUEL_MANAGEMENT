@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<ui:composition template="/templates/layout.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="content">
+
+        <h2>Consumption Records</h2>
+
+        <p:dataTable value="#{consumptionBean.all}"
+                     var="c"
+                     paginator="true"
+                     rows="10"
+                     stripedRows="true">
+
+            <p:column headerText="ID">
+                <h:outputText value="#{c.consumptionID}" />
+            </p:column>
+
+            <p:column headerText="Vessel">
+                <h:outputText value="#{c.vesselName}" />
+            </p:column>
+
+            <p:column headerText="Fuel">
+                <h:outputText value="#{c.fuelName}" />
+            </p:column>
+
+            <p:column headerText="Quantity">
+                <h:outputText value="#{c.consumptionQty}" />
+            </p:column>
+
+            <p:column headerText="Date">
+                <h:outputText value="#{c.consumptionDate}" />
+            </p:column>
+
+        </p:dataTable>
+
+    </ui:define>
+</ui:composition>

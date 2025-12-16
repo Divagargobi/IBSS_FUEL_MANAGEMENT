@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="/templates/layout.xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:define name="content">
+
+        <h2>Create New User</h2>
+
+        <h:form>
+
+            <h:panelGrid columns="2" cellpadding="8">
+
+                <h:outputLabel value="Username:" />
+                <h:inputText value="#{userBean.username}" required="true" />
+
+                <h:outputLabel value="Password:" />
+                <h:inputSecret value="#{userBean.password}" required="true" />
+
+                <h:outputLabel value="Role:" />
+                <h:selectOneMenu value="#{userBean.role}">
+                    <f:selectItem itemValue="USER" itemLabel="USER" />
+                    <f:selectItem itemValue="ADMIN" itemLabel="ADMIN" />
+                </h:selectOneMenu>
+
+            </h:panelGrid>
+
+            <br/>
+
+            <h:commandButton value="Create User"
+                             action="#{userBean.save}" />
+
+        </h:form>
+
+    </ui:define>
+</ui:composition>

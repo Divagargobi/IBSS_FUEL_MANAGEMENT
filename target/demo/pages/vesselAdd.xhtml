@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<ui:composition template="/templates/layout.xhtml">
+
+    <ui:define name="content">
+
+        <div class="card">
+
+            <h2>Add Vessel</h2>
+
+            <h:form>
+
+                <h:messages style="color:red"/>
+
+                Vessel Name
+                <h:inputText value="#{vesselBean.vessel.vesselName}" required="true"/>
+
+                IMO Number
+                <h:inputText value="#{vesselBean.vessel.imoNumber}"/>
+
+                Capacity
+                <h:inputText value="#{vesselBean.vessel.capacity}" required="true"/>
+
+                <br/><br/>
+                <h:commandButton value="Save" action="#{vesselBean.save}"/>
+
+            </h:form>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>
+</html>

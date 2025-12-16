@@ -1,0 +1,102 @@
+<ui:composition template="/templates/layout.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="content">
+
+        <h2>Vessel List</h2>
+           <!-- ✅ MESSAGE DISPLAY HERE -->
+ 
+
+
+        <h:form id="listForm">
+
+        <p:messages autoUpdate="true" closable="true"/>
+
+            <p:commandButton value="Add Vessel"
+                             icon="pi pi-plus"
+                             styleClass="p-mb-3"
+                             oncomplete="PF('dlg').show()"
+                             actionListener="#{vesselBean.newVessel}"
+                             update=":dialogForm"/>
+
+            <p:dataTable value="#{vesselBean.vessels}"
+                         var="v"
+                         paginator="true"
+                         rows="5"
+                         styleClass="p-datatable-striped">
+
+                <p:column headerText="ID">
+                    #{v.vesselID}
+                </p:column>
+
+                <p:column headerText="Vessel Name" sortBy="#{v.vesselName}">
+                    #{v.vesselName}
+                </p:column>
+
+                <p:column headerText="IMO" sortBy="#{v.imoNumber}">
+                    #{v.imoNumber}
+                </p:column>
+
+                <p:column headerText="Fuel">
+                    #{v.fuelBalance}
+                </p:column>
+
+                <p:column headerText="Capacity">
+                    #{v.capacity}
+                </p:column>
+
+                <p:column headerText="Actions">
+                    <p:commandLink value="Edit"
+                                   icon="pi pi-pencil"
+                                   oncomplete="PF('dlg').show()"
+                                   actionListener="#{vesselBean.editVessel(v)}"
+                                   update=":dialogForm"/>
+
+                    <span> | </span>
+
+                    <p:commandLink value="Delete"
+                                   icon="pi pi-trash"
+                                   actionListener="#{vesselBean.delete(v.vesselID)}"
+                                   update="@form"
+                                   onclick="return confirm('Delete this vessel?')" />
+                </p:column>
+
+            </p:dataTable>
+        </h:form>
+
+        <!-- ================= DIALOG ================= -->
+
+        <p:dialog header="#{vesselBean.editMode ? 'Edit Vessel' : 'Add Vessel'}"
+                  widgetVar="dlg"
+                  modal="true"
+                  resizable="false">
+
+            <h:form id="dialogForm">
+
+                <p:panelGrid columns="2" columnClasses="label,value">
+
+                    <h:outputText value="Vessel Name"/>
+                    <p:inputText value="#{vesselBean.vessel.vesselName}" required="true"/>
+
+                    <h:outputText value="IMO Number"/>
+                    <p:inputText value="#{vesselBean.vessel.imoNumber}"/>
+
+                    <h:outputText value="Capacity"/>
+                    <p:inputNumber value="#{vesselBean.vessel.capacity}" required="true"/>
+
+                </p:panelGrid>
+
+                <p:commandButton value="Save"
+                                 icon="pi pi-check"
+                                 actionListener="#{vesselBean.save}"
+                                 update=":listForm"
+                                 oncomplete="PF('dlg').hide()"/>
+            </h:form>
+
+        </p:dialog>
+
+    </ui:define>
+</ui:composition>

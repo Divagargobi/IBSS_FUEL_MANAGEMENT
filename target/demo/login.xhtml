@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+<h:head>
+    <title>IBSS Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4b006e, #c7006b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.9s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 {
+            text-align: center;
+            color: #4b006e;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 12px;
+            top: 14px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(to right, #ff007a, #7f00ff);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: scale(1.05);
+        }
+
+        .msg {
+            margin-bottom: 12px;
+            color: red;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+
+    <script>
+        function togglePassword() {
+            let pwd = document.getElementById("pwd");
+            pwd.type = pwd.type === "password" ? "text" : "password";
+        }
+    </script>
+</h:head>
+
+<h:body>
+
+    <h:form styleClass="login-card">
+
+        <h2>IBSS Fuel Management</h2>
+
+        <!-- ERROR MESSAGE -->
+        <h:messages styleClass="msg" />
+
+        <label>Username</label>
+        <h:inputText value="#{loginBean.username}"
+                     required="true"
+                     styleClass="input" />
+
+        <label>Password</label>
+        <div class="password-box">
+            <h:inputSecret id="pwd"
+                           value="#{loginBean.password}"
+                           required="true"
+                           styleClass="input" />
+            <span class="toggle-eye" onclick="togglePassword()">👁</span>
+        </div>
+
+        <h:commandButton value="Login"
+                         action="#{loginBean.login}"
+                         styleClass="btn-login" />
+
+        <div class="footer">
+            © 2025 IBSS Fuel Management System
+        </div>
+
+    </h:form>
+
+</h:body>
+</html>
